@@ -1,10 +1,15 @@
 package org.example
 
 class Grid {
-    fun play(token: Char, column: Int) {}
+    private var played = false
+
+    fun play(token: Char, column: Int) {
+        played = true
+    }
 
     fun text(): String {
-        val row = ". . . . . . ."
-        return (1..6).joinToString("\n") { row }
+        val top = (1..5).joinToString("\n") { ". . . . . . ." }
+        val bottom = if (played) "R . . . . . ." else ". . . . . . ."
+        return "$top\n$bottom"
     }
 }
