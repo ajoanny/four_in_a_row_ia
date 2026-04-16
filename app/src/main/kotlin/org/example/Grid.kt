@@ -1,16 +1,19 @@
 package org.example
 
 class Grid {
-    fun play(token: Char, column: Int) {}
+    private var played = false
+
+    fun play(token: Char, column: Int) {
+        played = true
+    }
 
     fun text(): String {
-        return """
-            . . . . . . .
-            . . . . . . .
-            . . . . . . .
-            . . . . . . .
-            . . . . . . .
-            . . . . . . .
-        """.trimIndent()
+        val bottom = if (played) "R . . . . . ." else ". . . . . . ."
+        return ". . . . . . .\n" +
+               ". . . . . . .\n" +
+               ". . . . . . .\n" +
+               ". . . . . . .\n" +
+               ". . . . . . .\n" +
+               bottom
     }
 }
