@@ -1,11 +1,12 @@
 package org.example
 
 enum class Column { C1, C2, C3, C4, C5, C6, C7 }
+enum class Token { R, Y }
 
 class Grid {
-    private val columns = Array(COLUMNS) { mutableListOf<Char>() }
+    private val columns = Array(COLUMNS) { mutableListOf<Token>() }
 
-    fun play(token: Char, column: Column) {
+    fun play(token: Token, column: Column) {
         columns[column.ordinal].add(token)
     }
 
@@ -13,7 +14,7 @@ class Grid {
         return (0 until ROWS).joinToString(ROW_SEPARATOR) { row ->
             (0 until COLUMNS).joinToString(CELL_SEPARATOR) { col ->
                 val stack = columns[col]
-                if (row >= ROWS - stack.size) "${stack[ROWS - 1 - row]}" else EMPTY_CELL
+                if (row >= ROWS - stack.size) stack[ROWS - 1 - row].name else EMPTY_CELL
             }
         }
     }
