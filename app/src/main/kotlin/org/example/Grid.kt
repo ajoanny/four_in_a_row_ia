@@ -8,12 +8,18 @@ class Grid {
     }
 
     fun text(): String {
-        return (0..5).joinToString("\n") { row ->
-            Column.entries.joinToString(" ") { col ->
+        return (0..5).joinToString(ROW_SEPARATOR) { row ->
+            Column.entries.joinToString(CELL_SEPARATOR) { col ->
                 val tokens = columns[col] ?: emptyList()
                 val tokenIndex = 5 - row
-                if (tokenIndex < tokens.size) tokens[tokenIndex].name else "."
+                if (tokenIndex < tokens.size) tokens[tokenIndex].name else EMPTY_CELL
             }
         }
+    }
+
+    companion object {
+        private const val ROW_SEPARATOR = "\n"
+        private const val CELL_SEPARATOR = " "
+        private const val EMPTY_CELL = "."
     }
 }
