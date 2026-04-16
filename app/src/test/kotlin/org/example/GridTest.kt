@@ -54,4 +54,22 @@ class GridTest {
 
         assertEquals(expected, grid.text())
     }
+
+    @Test
+    fun `text shows R at the two bottom cells of the first column when R is played twice in column 1`() {
+        val grid = Grid()
+        grid.play('R', 1)
+        grid.play('R', 1)
+
+        val expected = """
+            . . . . . . .
+            . . . . . . .
+            . . . . . . .
+            . . . . . . .
+            R . . . . . .
+            R . . . . . .
+        """.trimIndent()
+
+        assertEquals(expected, grid.text())
+    }
 }
