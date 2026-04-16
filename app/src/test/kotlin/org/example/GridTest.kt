@@ -72,4 +72,26 @@ class GridTest {
 
         assertEquals(expected, grid.text())
     }
+
+    @Test
+    fun `text shows first column filled with 2 R at bottom and 4 Y above when played in that order in column 1`() {
+        val grid = Grid()
+        grid.play('R', 1)
+        grid.play('R', 1)
+        grid.play('Y', 1)
+        grid.play('Y', 1)
+        grid.play('Y', 1)
+        grid.play('Y', 1)
+
+        val expected = """
+          Y . . . . . .
+          Y . . . . . .
+          Y . . . . . .
+          Y . . . . . .
+          R . . . . . .
+          R . . . . . .
+      """.trimIndent()
+
+        assertEquals(expected, grid.text())
+    }
 }
