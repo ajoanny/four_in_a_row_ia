@@ -22,6 +22,24 @@ class GridTest {
     }
 
     @Test
+    fun `text shows Y token at bottom of first column after playing`() {
+        val grid = Grid()
+
+        grid.play('Y', 0)
+
+        val expected = """
+            . . . . . . .
+            . . . . . . .
+            . . . . . . .
+            . . . . . . .
+            . . . . . . .
+            Y . . . . . .
+        """.trimIndent()
+
+        assertThat(grid.text()).isEqualTo(expected)
+    }
+
+    @Test
     fun `text shows R token at bottom of first column after playing`() {
         val grid = Grid()
 
