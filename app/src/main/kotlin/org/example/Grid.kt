@@ -1,10 +1,12 @@
 package org.example
 
+enum class Column { C1, C2, C3, C4, C5, C6, C7 }
+
 class Grid {
     private val columns = Array(COLUMNS) { mutableListOf<Char>() }
 
-    fun play(token: Char, column: Int) {
-        columns[column].add(token)
+    fun play(token: Char, column: Column) {
+        columns[column.ordinal].add(token)
     }
 
     fun text(): String {

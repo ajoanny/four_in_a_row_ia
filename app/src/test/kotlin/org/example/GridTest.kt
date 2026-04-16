@@ -25,8 +25,8 @@ class GridTest {
     fun `text shows two R tokens stacked on four Y tokens in last column`() {
         val grid = Grid()
 
-        repeat(4) { grid.play('Y', 6) }
-        repeat(2) { grid.play('R', 6) }
+        repeat(4) { grid.play('Y', Column.C7) }
+        repeat(2) { grid.play('R', Column.C7) }
 
         val expected = """
             . . . . . . R
@@ -44,9 +44,9 @@ class GridTest {
     fun `text shows Y token stacked on two R tokens in second column`() {
         val grid = Grid()
 
-        grid.play('R', 1)
-        grid.play('R', 1)
-        grid.play('Y', 1)
+        grid.play('R', Column.C2)
+        grid.play('R', Column.C2)
+        grid.play('Y', Column.C2)
 
         val expected = """
             . . . . . . .
@@ -64,8 +64,8 @@ class GridTest {
     fun `text shows three Y tokens stacked on three R tokens in first column`() {
         val grid = Grid()
 
-        repeat(3) { grid.play('R', 0) }
-        repeat(3) { grid.play('Y', 0) }
+        repeat(3) { grid.play('R', Column.C1) }
+        repeat(3) { grid.play('Y', Column.C1) }
 
         val expected = """
             Y . . . . . .
@@ -83,7 +83,7 @@ class GridTest {
     fun `text shows first column filled with R tokens after playing six times`() {
         val grid = Grid()
 
-        repeat(6) { grid.play('R', 0) }
+        repeat(6) { grid.play('R', Column.C1) }
 
         val expected = """
             R . . . . . .
@@ -101,8 +101,8 @@ class GridTest {
     fun `text shows two R tokens stacked at bottom of first column after playing twice`() {
         val grid = Grid()
 
-        grid.play('R', 0)
-        grid.play('R', 0)
+        grid.play('R', Column.C1)
+        grid.play('R', Column.C1)
 
         val expected = """
             . . . . . . .
@@ -120,7 +120,7 @@ class GridTest {
     fun `text shows Y token at bottom of first column after playing`() {
         val grid = Grid()
 
-        grid.play('Y', 0)
+        grid.play('Y', Column.C1)
 
         val expected = """
             . . . . . . .
@@ -138,7 +138,7 @@ class GridTest {
     fun `text shows R token at bottom of first column after playing`() {
         val grid = Grid()
 
-        grid.play('R', 0)
+        grid.play('R', Column.C1)
 
         val expected = """
             . . . . . . .
