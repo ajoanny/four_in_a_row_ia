@@ -24,7 +24,7 @@ class GridTest {
     @Test
     fun `text shows R at the bottom of the first column when R is played in column 1`() {
         val grid = Grid()
-        grid.play('R', Column.ONE)
+        grid.play(Token.R, Column.ONE)
 
         val expected = """
             . . . . . . .
@@ -41,7 +41,7 @@ class GridTest {
     @Test
     fun `text shows Y at the bottom of the first column when Y is played in column 1`() {
         val grid = Grid()
-        grid.play('Y', Column.ONE)
+        grid.play(Token.Y, Column.ONE)
 
         val expected = """
             . . . . . . .
@@ -58,8 +58,8 @@ class GridTest {
     @Test
     fun `text shows R at the two bottom cells of the first column when R is played twice in column 1`() {
         val grid = Grid()
-        grid.play('R', Column.ONE)
-        grid.play('R', Column.ONE)
+        grid.play(Token.R, Column.ONE)
+        grid.play(Token.R, Column.ONE)
 
         val expected = """
             . . . . . . .
@@ -76,12 +76,12 @@ class GridTest {
     @Test
     fun `text shows first column filled with 2 R at bottom and 4 Y above when played in that order in column 1`() {
         val grid = Grid()
-        grid.play('R', Column.ONE)
-        grid.play('R', Column.ONE)
-        grid.play('Y', Column.ONE)
-        grid.play('Y', Column.ONE)
-        grid.play('Y', Column.ONE)
-        grid.play('Y', Column.ONE)
+        grid.play(Token.R, Column.ONE)
+        grid.play(Token.R, Column.ONE)
+        grid.play(Token.Y, Column.ONE)
+        grid.play(Token.Y, Column.ONE)
+        grid.play(Token.Y, Column.ONE)
+        grid.play(Token.Y, Column.ONE)
 
         val expected = """
           Y . . . . . .
@@ -98,7 +98,7 @@ class GridTest {
     @Test
     fun `text shows second column filled with Y when 6 Y tokens are played in column 2`() {
         val grid = Grid()
-        repeat(6) { grid.play('Y', Column.TWO) }
+        repeat(6) { grid.play(Token.Y, Column.TWO) }
 
         val expected = """
             . Y . . . . .
@@ -115,7 +115,7 @@ class GridTest {
     @Test
     fun `text shows last column filled with R when 6 R tokens are played in column 7`() {
         val grid = Grid()
-        repeat(6) { grid.play('R', Column.SEVEN) }
+        repeat(6) { grid.play(Token.R, Column.SEVEN) }
 
         val expected = """
             . . . . . . R
