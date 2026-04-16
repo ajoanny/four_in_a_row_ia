@@ -94,4 +94,21 @@ class GridTest {
 
         assertEquals(expected, grid.text())
     }
+
+    @Test
+    fun `text shows second column filled with Y when 6 Y tokens are played in column 2`() {
+        val grid = Grid()
+        repeat(6) { grid.play('Y', 2) }
+
+        val expected = """
+            . Y . . . . .
+            . Y . . . . .
+            . Y . . . . .
+            . Y . . . . .
+            . Y . . . . .
+            . Y . . . . .
+        """.trimIndent()
+
+        assertEquals(expected, grid.text())
+    }
 }
