@@ -10,13 +10,8 @@ class Grid {
     }
 
     fun text(): String {
-        val row4 = if (count >= 2) "$playedToken . . . . . ." else ". . . . . . ."
-        val row5 = if (count >= 1) "$playedToken . . . . . ." else ". . . . . . ."
-        return ". . . . . . .\n" +
-               ". . . . . . .\n" +
-               ". . . . . . .\n" +
-               ". . . . . . .\n" +
-               "$row4\n" +
-               row5
+        return (0..5).joinToString("\n") { row ->
+            if (row >= 6 - count) "$playedToken . . . . . ." else ". . . . . . ."
+        }
     }
 }
