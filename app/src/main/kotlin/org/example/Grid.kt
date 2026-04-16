@@ -1,17 +1,17 @@
 package org.example
 
 class Grid {
-    private var token: Char? = null
-    private var secondToken: Char? = null
+    private val column1 = mutableListOf<Char>()
 
     fun play(token: Char, column: Int) {
-        if (this.token == null) this.token = token
-        else this.secondToken = token
+        column1.add(token)
     }
 
     fun text(): String {
-        val row4 = if (secondToken != null) "$secondToken . . . . . ." else ". . . . . . ."
-        val row5 = if (token != null) "$token . . . . . ." else ". . . . . . ."
-        return ". . . . . . .\n. . . . . . .\n. . . . . . .\n. . . . . . .\n$row4\n$row5"
+        return (0..5).joinToString("\n") { row ->
+            val tokenIndex = 5 - row
+            val cell = if (tokenIndex < column1.size) column1[tokenIndex] else '.'
+            "$cell . . . . . ."
+        }
     }
 }
