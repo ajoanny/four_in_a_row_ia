@@ -111,4 +111,21 @@ class GridTest {
 
         assertEquals(expected, grid.text())
     }
+
+    @Test
+    fun `text shows last column filled with R when 6 R tokens are played in column 7`() {
+        val grid = Grid()
+        repeat(6) { grid.play('R', 7) }
+
+        val expected = """
+            . . . . . . R
+            . . . . . . R
+            . . . . . . R
+            . . . . . . R
+            . . . . . . R
+            . . . . . . R
+        """.trimIndent()
+
+        assertEquals(expected, grid.text())
+    }
 }
