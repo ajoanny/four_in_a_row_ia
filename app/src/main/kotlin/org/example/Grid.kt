@@ -1,17 +1,15 @@
 package org.example
 
 class Grid {
-    private var playedToken: Char? = null
-    private var count = 0
+    private val column0 = mutableListOf<Char>()
 
     fun play(token: Char, column: Int) {
-        playedToken = token
-        count++
+        column0.add(token)
     }
 
     fun text(): String {
         return (0..5).joinToString("\n") { row ->
-            if (row >= 6 - count) "$playedToken . . . . . ." else ". . . . . . ."
+            if (row >= 6 - column0.size) "${column0[5 - row]} . . . . . ." else ". . . . . . ."
         }
     }
 }
