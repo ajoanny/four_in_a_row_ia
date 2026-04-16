@@ -25,14 +25,19 @@ class GridTest {
     fun `text shows R at the bottom of the first column when R is played in column 1`() {
         val grid = Grid()
         grid.play('R', 1)
+        grid.play('R', 1)
+        grid.play('R', 1)
+        grid.play('R', 1)
+        grid.play('J', 1)
+        grid.play('J', 2)
 
         val expected = """
             . . . . . . .
-            . . . . . . .
-            . . . . . . .
-            . . . . . . .
-            . . . . . . .
+            J . . . . . .
             R . . . . . .
+            R . . . . . .
+            R . . . . . .
+            R J . . . . .
         """.trimIndent()
 
         assertEquals(expected, grid.text())
