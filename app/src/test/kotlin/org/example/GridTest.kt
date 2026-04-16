@@ -37,4 +37,21 @@ class GridTest {
 
         assertEquals(expected, grid.text())
     }
+
+    @Test
+    fun `text shows Y at the bottom of the first column when Y is played in column 1`() {
+        val grid = Grid()
+        grid.play('Y', 1)
+
+        val expected = """
+            . . . . . . .
+            . . . . . . .
+            . . . . . . .
+            . . . . . . .
+            . . . . . . .
+            Y . . . . . .
+        """.trimIndent()
+
+        assertEquals(expected, grid.text())
+    }
 }
