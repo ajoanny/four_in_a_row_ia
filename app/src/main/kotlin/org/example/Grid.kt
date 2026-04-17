@@ -10,7 +10,7 @@ class Grid {
         columns[column.ordinal].add(token)
     }
 
-    fun getCell(column: Column, row: Int): String = ""
+    fun getCell(column: Column, row: Int): String = EMPTY_CELL
 
     fun text(): String {
         return (0 until ROWS).joinToString(ROW_SEPARATOR) { row ->
