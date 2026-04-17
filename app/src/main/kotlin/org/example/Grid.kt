@@ -11,7 +11,7 @@ class Grid {
     }
 
     fun getCell(column: Column, row: Int): String {
-        return if (columns[0].isNotEmpty()) "R" else EMPTY_CELL
+        return if (columns[0].isNotEmpty()) columns[0][0].name else EMPTY_CELL
     }
 
     fun text(): String {
