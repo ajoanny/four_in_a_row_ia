@@ -14,7 +14,7 @@ class Grid {
     fun getCell(column: Column, row: Row): String {
         val stack = columns[column.ordinal]
         val index = ROWS - 1 - row.ordinal
-        return if (index < stack.size) stack[index].name else EMPTY_CELL
+        return stack.getOrNull(index)?.name ?: EMPTY_CELL
     }
 
     fun text(): String {
