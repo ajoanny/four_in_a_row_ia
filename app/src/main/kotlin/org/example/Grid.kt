@@ -11,7 +11,12 @@ class Grid {
     }
 
     fun getCell(column: Column, row: Int): String {
-        return if (columns[0].isNotEmpty()) columns[0][0].name else EMPTY_CELL
+        val stack = columns[0]
+        return when (row) {
+            5 -> if (stack.size >= 1) stack[0].name else EMPTY_CELL
+            4 -> if (stack.size >= 2) stack[1].name else EMPTY_CELL
+            else -> EMPTY_CELL
+        }
     }
 
     fun text(): String {
