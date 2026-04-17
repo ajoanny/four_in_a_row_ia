@@ -6,6 +6,13 @@ import org.junit.jupiter.api.Test
 class GridTest {
 
     @Test
+    fun `getCell returns dot when grid is empty`() {
+        val grid = Grid()
+
+        assertThat(grid.getCell(Column.C1, 0)).isEqualTo(".")
+    }
+
+    @Test
     fun `return empty grid text when grid is empty`() {
         val grid = Grid()
 
