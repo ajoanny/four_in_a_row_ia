@@ -11,7 +11,7 @@ class Grid {
     }
 
     fun getCell(column: Column, row: Int): String {
-        val stack = columns[0]
+        val stack = if (column == Column.C1) columns[0] else columns[1]
         val index = ROWS - 1 - row
         return if (index < stack.size) stack[index].name else EMPTY_CELL
     }
