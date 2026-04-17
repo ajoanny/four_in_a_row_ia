@@ -6,6 +6,15 @@ import org.junit.jupiter.api.Test
 class GridTest {
 
     @Test
+    fun `getCell returns Y at bottom of first column after playing Y`() {
+        val grid = Grid()
+
+        grid.play(Token.Y, Column.C1)
+
+        assertThat(grid.getCell(Column.C1, 5)).isEqualTo("Y")
+    }
+
+    @Test
     fun `getCell returns R at bottom of first column after playing R`() {
         val grid = Grid()
 
