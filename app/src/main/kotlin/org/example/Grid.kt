@@ -1,6 +1,7 @@
 package org.example
 
 enum class Column { C1, C2, C3, C4, C5, C6, C7 }
+enum class Row { R1, R2, R3, R4, R5, R6 }
 enum class Token { R, Y }
 
 class Grid {
@@ -10,9 +11,9 @@ class Grid {
         columns[column.ordinal].add(token)
     }
 
-    fun getCell(column: Column, row: Int): String {
+    fun getCell(column: Column, row: Row): String {
         val stack = columns[column.ordinal]
-        val index = ROWS - 1 - row
+        val index = ROWS - 1 - row.ordinal
         return if (index < stack.size) stack[index].name else EMPTY_CELL
     }
 

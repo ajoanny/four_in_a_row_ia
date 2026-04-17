@@ -12,7 +12,7 @@ class GridTest {
         repeat(5) { grid.play(Token.R, Column.C7) }
         grid.play(Token.Y, Column.C7)
 
-        assertThat(grid.getCell(Column.C7, 0)).isEqualTo("Y")
+        assertThat(grid.getCell(Column.C7, Row.R1)).isEqualTo("Y")
     }
 
     @Test
@@ -22,7 +22,7 @@ class GridTest {
         grid.play(Token.R, Column.C2)
         grid.play(Token.R, Column.C2)
 
-        assertThat(grid.getCell(Column.C2, 4)).isEqualTo("R")
+        assertThat(grid.getCell(Column.C2, Row.R5)).isEqualTo("R")
     }
 
     @Test
@@ -31,7 +31,7 @@ class GridTest {
 
         repeat(6) { grid.play(Token.Y, Column.C1) }
 
-        assertThat(grid.getCell(Column.C1, 0)).isEqualTo("Y")
+        assertThat(grid.getCell(Column.C1, Row.R1)).isEqualTo("Y")
     }
 
     @Test
@@ -41,7 +41,7 @@ class GridTest {
         grid.play(Token.R, Column.C1)
         grid.play(Token.Y, Column.C1)
 
-        assertThat(grid.getCell(Column.C1, 4)).isEqualTo("Y")
+        assertThat(grid.getCell(Column.C1, Row.R5)).isEqualTo("Y")
     }
 
     @Test
@@ -50,7 +50,7 @@ class GridTest {
 
         grid.play(Token.Y, Column.C1)
 
-        assertThat(grid.getCell(Column.C1, 5)).isEqualTo("Y")
+        assertThat(grid.getCell(Column.C1, Row.R6)).isEqualTo("Y")
     }
 
     @Test
@@ -59,14 +59,14 @@ class GridTest {
 
         grid.play(Token.R, Column.C1)
 
-        assertThat(grid.getCell(Column.C1, 5)).isEqualTo("R")
+        assertThat(grid.getCell(Column.C1, Row.R6)).isEqualTo("R")
     }
 
     @Test
     fun `getCell returns dot when grid is empty`() {
         val grid = Grid()
 
-        assertThat(grid.getCell(Column.C1, 0)).isEqualTo(".")
+        assertThat(grid.getCell(Column.C1, Row.R1)).isEqualTo(".")
     }
 
     @Test
