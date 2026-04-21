@@ -19,7 +19,7 @@ class Analyzer(private val grid: Grid) {
     }
 
     private fun hasVerticalWinner(): Boolean {
-        return hasVerticalWinnerInColumn(Column.C1) || hasVerticalWinnerInColumn(Column.C2)
+        return Column.entries.any { hasVerticalWinnerInColumn(it) }
     }
 
     private fun hasVerticalWinnerInColumn(col: Column): Boolean {
