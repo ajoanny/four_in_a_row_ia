@@ -84,12 +84,12 @@ class AnalyzerTest {
     @Test
     fun `return has winner when four Y tokens are aligned at the end of the top row`() {
         val grid = Grid().apply { setup("""
-           ...YYYY
-           ...RYRY
-           ...RYRY
-           ...RYRY
-           ...RYRY
-           ...RYRY
+            ...YYYY
+            ...RYRY
+            ...YRYR
+            ...RYRY
+            ...YRYR
+            ...RYRY
         """) }
 
         assertThat(Analyzer(grid).hasWinner()).isTrue()
