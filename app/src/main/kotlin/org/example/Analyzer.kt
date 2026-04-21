@@ -3,6 +3,10 @@ package org.example
 class Analyzer(private val grid: Grid) {
 
     fun hasWinner(): Boolean {
+        return hasHorizontalWinner() || hasVerticalWinner()
+    }
+
+    private fun hasHorizontalWinner(): Boolean {
         for (row in Row.entries) {
             for (startCol in 0..3) {
                 val token = grid.getCell(Column.entries[startCol], row)
@@ -12,5 +16,9 @@ class Analyzer(private val grid: Grid) {
             }
         }
         return false
+    }
+
+    private fun hasVerticalWinner(): Boolean {
+        return grid.getCell(Column.C1, Row.R4) != Grid.EMPTY_CELL
     }
 }
