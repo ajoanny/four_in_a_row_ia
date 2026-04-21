@@ -10,7 +10,9 @@ class Grid {
     private val columns = Array(COLUMNS) { mutableListOf<Token>() }
 
     fun play(token: Token, column: Column) {
-        columns[column.ordinal].add(token)
+        val stack = columns[column.ordinal]
+        if (stack.size >= ROWS) throw ColumnFilledException(column)
+        stack.add(token)
     }
 
     fun getCell(column: Column, row: Row): String {
