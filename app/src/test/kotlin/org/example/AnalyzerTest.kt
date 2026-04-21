@@ -52,6 +52,24 @@ class AnalyzerTest {
     }
 
     @Test
+    fun `return has winner when four identical tokens are aligned on the second row`() {
+        val grid = Grid()
+        val analyzer = Analyzer(grid)
+
+        grid.play(Token.R, Column.C1)
+        grid.play(Token.Y, Column.C2)
+        grid.play(Token.R, Column.C3)
+        grid.play(Token.Y, Column.C4)
+
+        grid.play(Token.Y, Column.C1)
+        grid.play(Token.Y, Column.C2)
+        grid.play(Token.Y, Column.C3)
+        grid.play(Token.Y, Column.C4)
+
+        assertThat(analyzer.hasWinner()).isTrue()
+    }
+
+    @Test
     fun `return no winner when R token is at the bottom of the fourth column and three Y tokens follow`() {
         val grid = Grid()
         val analyzer = Analyzer(grid)
