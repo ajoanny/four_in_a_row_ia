@@ -25,4 +25,16 @@ class AnalyzerTest {
 
         assertThat(analyzer.hasWinner()).isTrue()
     }
+
+    @Test
+    fun `return no winner when only three R tokens are aligned at the beginning of the first row`() {
+        val grid = Grid()
+        val analyzer = Analyzer(grid)
+
+        grid.play(Token.R, Column.C1)
+        grid.play(Token.R, Column.C2)
+        grid.play(Token.R, Column.C3)
+
+        assertThat(analyzer.hasWinner()).isFalse()
+    }
 }
