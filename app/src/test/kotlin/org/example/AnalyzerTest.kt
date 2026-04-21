@@ -12,4 +12,17 @@ class AnalyzerTest {
 
         assertThat(analyzer.hasWinner()).isFalse()
     }
+
+    @Test
+    fun `return has winner when four Y tokens are aligned at the beginning of the first row`() {
+        val grid = Grid()
+        val analyzer = Analyzer(grid)
+
+        grid.play(Token.Y, Column.C1)
+        grid.play(Token.Y, Column.C2)
+        grid.play(Token.Y, Column.C3)
+        grid.play(Token.Y, Column.C4)
+
+        assertThat(analyzer.hasWinner()).isTrue()
+    }
 }
