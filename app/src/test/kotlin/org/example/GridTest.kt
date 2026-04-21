@@ -6,6 +6,16 @@ import org.junit.jupiter.api.Test
 class GridTest {
 
     @Test
+    fun `throw ColumnFilledException when a token is played on a filled column`() {
+        val grid = Grid()
+
+        repeat(6) { grid.play(Token.R, Column.C1) }
+
+        assertThatThrownBy { grid.play(Token.Y, Column.C1) }
+            .isInstanceOf(ColumnFilledException::class.java)
+    }
+
+    @Test
     fun `getCell returns Y at top of last column after playing five R then one Y`() {
         val grid = Grid()
 

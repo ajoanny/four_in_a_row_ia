@@ -4,6 +4,8 @@ enum class Column { C1, C2, C3, C4, C5, C6, C7 }
 enum class Row { R1, R2, R3, R4, R5, R6 }
 enum class Token { R, Y }
 
+class ColumnFilledException(column: Column) : Exception("Column $column is already full")
+
 class Grid {
     private val columns = Array(COLUMNS) { mutableListOf<Token>() }
 
