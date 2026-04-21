@@ -2,5 +2,5 @@ package org.example
 
 class Analyzer(private val grid: Grid) {
 
-    fun hasWinner(): Boolean = true
+    fun hasWinner(): Boolean = false
 }
