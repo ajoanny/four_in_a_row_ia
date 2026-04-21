@@ -33,7 +33,9 @@ class Analyzer(private val grid: Grid) {
     }
 
     private fun hasDescendingDiagonalWinner(): Boolean {
-        return hasDescendingDiagonalWinnerAt(0, 2) || hasDescendingDiagonalWinnerAt(0, 1)
+        return hasDescendingDiagonalWinnerAt(0, 2) ||
+            hasDescendingDiagonalWinnerAt(0, 1) ||
+            hasDescendingDiagonalWinnerAt(1, 2)
     }
 
     private fun hasDescendingDiagonalWinnerAt(colIndex: Int, rowIndex: Int): Boolean {
