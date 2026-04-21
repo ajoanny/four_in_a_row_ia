@@ -33,14 +33,23 @@ class Analyzer(private val grid: Grid) {
     }
 
     private fun hasDescendingDiagonalWinner(): Boolean {
-        return hasDescendingDiagonalWinnerAt(0, 2) ||
-            hasDescendingDiagonalWinnerAt(0, 1) ||
-            hasDescendingDiagonalWinnerAt(1, 2)
+        return listOf(1, 2).any { startRow ->
+            val maxOffset = Row.entries.size - startRow - 4
+            (0..maxOffset).any { offset ->
+                println("Checking diagonal at $offset, ${startRow + offset}")
+                println(grid.text())
+                hasDescendingDiagonalWinnerAt(offset, startRow + offset)
+            }
+        }
+
     }
 
     private fun hasDescendingDiagonalWinnerAt(colIndex: Int, rowIndex: Int): Boolean {
         val token = grid.getCell(Column.entries[colIndex], Row.entries[rowIndex])
         return token != Grid.EMPTY_CELL &&
-            (1..3).all { grid.getCell(Column.entries[colIndex + it], Row.entries[rowIndex + it]) == token }
+            (1..3).all {
+                println("${Column.entries[colIndex + it]}, ${Row.entries[rowIndex + it]}")
+                grid.getCell(Column.entries[colIndex + it], Row.entries[rowIndex + it]
+                ) == token }
     }
 }
