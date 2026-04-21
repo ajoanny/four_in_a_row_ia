@@ -3,7 +3,7 @@ package org.example
 class Analyzer(private val grid: Grid) {
 
     fun hasWinner(): Boolean {
-        for (row in listOf(Row.R6, Row.R5)) {
+        for (row in Row.entries) {
             for (startCol in 0..3) {
                 val token = grid.getCell(Column.entries[startCol], row)
                 if (token != Grid.EMPTY_CELL &&
