@@ -3,7 +3,7 @@ package org.example
 class Analyzer(private val grid: Grid) {
 
     fun hasWinner(): Boolean {
-        return hasHorizontalWinner() || hasVerticalWinner()
+        return hasHorizontalWinner() || hasVerticalWinner() || hasDescendingDiagonalWinner()
     }
 
     private fun hasHorizontalWinner(): Boolean {
@@ -30,5 +30,11 @@ class Analyzer(private val grid: Grid) {
                 return true
         }
         return false
+    }
+
+    private fun hasDescendingDiagonalWinner(): Boolean {
+        val token = grid.getCell(Column.entries[0], Row.entries[2])
+        return token != Grid.EMPTY_CELL &&
+            (1..3).all { grid.getCell(Column.entries[it], Row.entries[2 + it]) == token }
     }
 }
