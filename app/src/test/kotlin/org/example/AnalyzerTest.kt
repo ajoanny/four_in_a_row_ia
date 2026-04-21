@@ -70,6 +70,34 @@ class AnalyzerTest {
     }
 
     @Test
+    fun `return has winner when four Y tokens are aligned at the end of the top row`() {
+        val grid = Grid()
+        val analyzer = Analyzer(grid)
+
+        // Fill C4 bottom to top: R,Y,R,Y,R,Y
+        grid.play(Token.R, Column.C4); grid.play(Token.Y, Column.C4)
+        grid.play(Token.R, Column.C4); grid.play(Token.Y, Column.C4)
+        grid.play(Token.R, Column.C4); grid.play(Token.Y, Column.C4)
+
+        // Fill C5 bottom to top: Y,R,Y,R,Y,Y
+        grid.play(Token.Y, Column.C5); grid.play(Token.R, Column.C5)
+        grid.play(Token.Y, Column.C5); grid.play(Token.R, Column.C5)
+        grid.play(Token.Y, Column.C5); grid.play(Token.Y, Column.C5)
+
+        // Fill C6 bottom to top: R,Y,R,Y,R,Y
+        grid.play(Token.R, Column.C6); grid.play(Token.Y, Column.C6)
+        grid.play(Token.R, Column.C6); grid.play(Token.Y, Column.C6)
+        grid.play(Token.R, Column.C6); grid.play(Token.Y, Column.C6)
+
+        // Fill C7 bottom to top: Y,R,Y,R,Y,Y
+        grid.play(Token.Y, Column.C7); grid.play(Token.R, Column.C7)
+        grid.play(Token.Y, Column.C7); grid.play(Token.R, Column.C7)
+        grid.play(Token.Y, Column.C7); grid.play(Token.Y, Column.C7)
+
+        assertThat(analyzer.hasWinner()).isTrue()
+    }
+
+    @Test
     fun `return no winner when R token is at the bottom of the fourth column and three Y tokens follow`() {
         val grid = Grid()
         val analyzer = Analyzer(grid)
