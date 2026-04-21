@@ -50,4 +50,17 @@ class AnalyzerTest {
 
         assertThat(analyzer.hasWinner()).isTrue()
     }
+
+    @Test
+    fun `return no winner when R token is at the bottom of the fourth column and three Y tokens follow`() {
+        val grid = Grid()
+        val analyzer = Analyzer(grid)
+
+        grid.play(Token.R, Column.C4)
+        grid.play(Token.Y, Column.C5)
+        grid.play(Token.Y, Column.C6)
+        grid.play(Token.Y, Column.C7)
+
+        assertThat(analyzer.hasWinner()).isFalse()
+    }
 }
