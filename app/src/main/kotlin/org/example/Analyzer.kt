@@ -33,8 +33,6 @@ class Analyzer(private val grid: Grid) {
     }
 
     private fun hasDescendingDiagonalWinner(): Boolean {
-        val token = grid.getCell(Column.entries[0], Row.entries[2])
-        return token != Grid.EMPTY_CELL &&
-            (1..3).all { grid.getCell(Column.entries[it], Row.entries[2 + it]) == token }
+        return (0..3).all { grid.getCell(Column.entries[it], Row.entries[2 + it]) != Grid.EMPTY_CELL }
     }
 }
