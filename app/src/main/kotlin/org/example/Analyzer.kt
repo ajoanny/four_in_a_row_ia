@@ -19,6 +19,8 @@ class Analyzer(private val grid: Grid) {
     }
 
     private fun hasVerticalWinner(): Boolean {
-        return grid.getCell(Column.C1, Row.R4) != Grid.EMPTY_CELL
+        val token = grid.getCell(Column.C1, Row.R6)
+        return token != Grid.EMPTY_CELL &&
+            (1..3).all { grid.getCell(Column.C1, Row.entries[Row.R6.ordinal - it]) == token }
     }
 }
