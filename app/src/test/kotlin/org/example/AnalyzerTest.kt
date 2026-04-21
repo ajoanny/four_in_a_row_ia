@@ -138,6 +138,20 @@ class AnalyzerTest {
     }
 
     @Test
+    fun `return has winner when two Y tokens and four R tokens are stacked over in the last column`() {
+        val grid = Grid().apply { setup("""
+            ......R
+            ......R
+            ......R
+            ......R
+            ......Y
+            ......Y
+        """) }
+
+        assertThat(Analyzer(grid).hasWinner()).isTrue()
+    }
+
+    @Test
     fun `return has winner when two Y tokens and four R tokens are stacked over in the first column`() {
         val grid = Grid().apply { setup("""
             R......
