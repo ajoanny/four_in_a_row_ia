@@ -2,49 +2,29 @@ package org.example
 
 class Analyzer(private val grid: Grid) {
 
-    fun hasWinner(): Boolean {
-        return hasHorizontalWinner() || hasVerticalWinner() || hasDescendingDiagonalWinner()
-    }
+    fun hasWinner(): Boolean = lines().any { hasFourConsecutive(it) }
 
-    private fun hasHorizontalWinner(): Boolean {
-        for (row in Row.entries) {
-            for (startCol in 0..3) {
-                val token = grid.getCell(Column.entries[startCol], row)
-                if (token != Grid.EMPTY_CELL &&
-                    (1..3).all { grid.getCell(Column.entries[startCol + it], row) == token })
-                    return true
-            }
-        }
-        return false
-    }
+    private fun lines(): List<List<String>> = rows() + columns() + descendingDiagonals()
 
-    private fun hasVerticalWinner(): Boolean {
-        return Column.entries.any { hasVerticalWinnerInColumn(it) }
-    }
+    private fun rows(): List<List<String>> =
+        Row.entries.map { row -> Column.entries.map { col -> grid.getCell(col, row) } }
 
-    private fun hasVerticalWinnerInColumn(col: Column): Boolean {
-        for (startRow in 0..2) {
-            val token = grid.getCell(col, Row.entries[startRow])
-            if (token != Grid.EMPTY_CELL &&
-                (1..3).all { grid.getCell(col, Row.entries[startRow + it]) == token })
-                return true
-        }
-        return false
-    }
+    private fun columns(): List<List<String>> =
+        Column.entries.map { col -> Row.entries.map { row -> grid.getCell(col, row) } }
 
-    private fun hasDescendingDiagonalWinner(): Boolean {
-        val diagonals = listOf(Pair(0, 0), Pair(0, 1), Pair(0, 2), Pair(1, 0), Pair(2, 0), Pair(3, 0))
-        return diagonals.any { (startCol, startRow) ->
-            val maxOffset = minOf(Row.entries.size - startRow - 4, Column.entries.size - startCol - 4)
-            (0..maxOffset).any { offset ->
-                hasDescendingDiagonalWinnerAt(startCol + offset, startRow + offset)
+    private fun descendingDiagonals(): List<List<String>> {
+        val seeds = listOf(Pair(0, 0), Pair(0, 1), Pair(0, 2), Pair(1, 0), Pair(2, 0), Pair(3, 0))
+        return seeds.map { (startCol, startRow) ->
+            val length = minOf(Row.entries.size - startRow, Column.entries.size - startCol)
+            (0 until length).map { offset ->
+                grid.getCell(Column.entries[startCol + offset], Row.entries[startRow + offset])
             }
         }
     }
 
-    private fun hasDescendingDiagonalWinnerAt(colIndex: Int, rowIndex: Int): Boolean {
-        val token = grid.getCell(Column.entries[colIndex], Row.entries[rowIndex])
-        return token != Grid.EMPTY_CELL &&
-            (1..3).all { grid.getCell(Column.entries[colIndex + it], Row.entries[rowIndex + it]) == token }
-    }
+    private fun hasFourConsecutive(line: List<String>): Boolean =
+        (0..line.size - 4).any { start ->
+            val token = line[start]
+            token != Grid.EMPTY_CELL && (1..3).all { line[start + it] == token }
+        }
 }
