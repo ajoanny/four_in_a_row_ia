@@ -396,6 +396,20 @@ class AnalyzerTest {
     }
 
     @Test
+    fun `return is not a draw when game is ongoing with no winner`() {
+        val grid = Grid().apply { setup("""
+            R......
+            Y......
+            R......
+            Y......
+            R......
+            Y......
+        """) }
+
+        assertThat(Analyzer(grid).isDraw()).isFalse()
+    }
+
+    @Test
     fun `return is a draw when grid is filled and there is no winner`() {
         val grid = Grid().apply { setup("""
             RRYYRRY
