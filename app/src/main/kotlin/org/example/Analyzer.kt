@@ -4,7 +4,7 @@ class Analyzer(private val grid: Grid) {
 
     fun hasWinner(): Boolean = lines().any { hasFourConsecutive(it) }
 
-    fun isDraw(): Boolean = true
+    fun isDraw(): Boolean = false
 
     private fun lines(): List<List<String>> = rows() + columns() + descendingDiagonals() + ascendingDiagonals()
 
