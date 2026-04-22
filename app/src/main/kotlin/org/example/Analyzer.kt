@@ -2,9 +2,9 @@ package org.example
 
 class Analyzer(private val grid: Grid) {
 
-    fun hasWinner(): Boolean = lines().any { hasFourConsecutive(it) } || hasAscendingDiagonalWinner()
+    fun hasWinner(): Boolean = lines().any { hasFourConsecutive(it) }
 
-    private fun lines(): List<List<String>> = rows() + columns() + descendingDiagonals()
+    private fun lines(): List<List<String>> = rows() + columns() + descendingDiagonals() + ascendingDiagonals()
 
     private fun rows(): List<List<String>> =
         Row.entries.map { row -> Column.entries.map { col -> grid.getCell(col, row) } }
@@ -22,42 +22,14 @@ class Analyzer(private val grid: Grid) {
         }
     }
 
-    private fun hasAscendingDiagonalWinner(): Boolean {
-        val lineL4 = listOf(
-            grid.getCell(Column.C1, Row.R4),
-            grid.getCell(Column.C2, Row.R3),
-            grid.getCell(Column.C3, Row.R2),
-            grid.getCell(Column.C4, Row.R1)
-        )
-        val lineL5 = listOf(
-            grid.getCell(Column.C1, Row.R5),
-            grid.getCell(Column.C2, Row.R4),
-            grid.getCell(Column.C3, Row.R3),
-            grid.getCell(Column.C4, Row.R2),
-            grid.getCell(Column.C5, Row.R1)
-        )
-        val lineL6 = listOf(
-            grid.getCell(Column.C1, Row.R6),
-            grid.getCell(Column.C2, Row.R5),
-            grid.getCell(Column.C3, Row.R4),
-            grid.getCell(Column.C4, Row.R3),
-            grid.getCell(Column.C5, Row.R2),
-            grid.getCell(Column.C6, Row.R1)
-        )
-        val lineL6C2 = listOf(
-            grid.getCell(Column.C2, Row.R6),
-            grid.getCell(Column.C3, Row.R5),
-            grid.getCell(Column.C4, Row.R4),
-            grid.getCell(Column.C5, Row.R3),
-            grid.getCell(Column.C6, Row.R2),
-            grid.getCell(Column.C7, Row.R1)
-        )
-        return isIdenticalLine(lineL4) || hasFourConsecutive(lineL5) || hasFourConsecutive(lineL6) || hasFourConsecutive(lineL6C2)
-    }
-
-    private fun isIdenticalLine(line: List<String>): Boolean {
-        val token = line.first()
-        return token != Grid.EMPTY_CELL && line.all { it == token }
+    private fun ascendingDiagonals(): List<List<String>> {
+        val seeds = listOf(Pair(0, 3), Pair(0, 4), Pair(0, 5), Pair(1, 5), Pair(2, 5), Pair(3, 5))
+        return seeds.map { (startCol, startRow) ->
+            val length = minOf(startRow + 1, Column.entries.size - startCol)
+            (0 until length).map { offset ->
+                grid.getCell(Column.entries[startCol + offset], Row.entries[startRow - offset])
+            }
+        }
     }
 
     private fun hasFourConsecutive(line: List<String>): Boolean =
