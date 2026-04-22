@@ -394,4 +394,18 @@ class AnalyzerTest {
 
         assertThat(Analyzer(grid).hasWinner()).isTrue()
     }
+
+    @Test
+    fun `return is a draw when grid is filled and there is no winner`() {
+        val grid = Grid().apply { setup("""
+            RRYYRRY
+            YYRRYYR
+            RRYYRRY
+            YYRRYYR
+            RRYYRRY
+            YYRRYYR
+        """) }
+
+        assertThat(Analyzer(grid).isDraw()).isTrue()
+    }
 }
