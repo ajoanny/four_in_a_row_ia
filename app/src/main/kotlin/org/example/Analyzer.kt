@@ -2,7 +2,7 @@ package org.example
 
 class Analyzer(private val grid: Grid) {
 
-    fun hasWinner(): Boolean = lines().any { hasFourConsecutive(it) }
+    fun hasWinner(): Boolean = lines().any { hasFourConsecutive(it) } || hasAscendingDiagonalWinner()
 
     private fun lines(): List<List<String>> = rows() + columns() + descendingDiagonals()
 
@@ -20,6 +20,16 @@ class Analyzer(private val grid: Grid) {
                 grid.getCell(Column.entries[startCol + offset], Row.entries[startRow + offset])
             }
         }
+    }
+
+    private fun hasAscendingDiagonalWinner(): Boolean {
+        val line = listOf(
+            grid.getCell(Column.C1, Row.R4),
+            grid.getCell(Column.C2, Row.R3),
+            grid.getCell(Column.C3, Row.R2),
+            grid.getCell(Column.C4, Row.R1)
+        )
+        return line.all { it != Grid.EMPTY_CELL }
     }
 
     private fun hasFourConsecutive(line: List<String>): Boolean =
