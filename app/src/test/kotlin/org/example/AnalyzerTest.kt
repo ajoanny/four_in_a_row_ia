@@ -275,4 +275,18 @@ class AnalyzerTest {
 
         assertThat(Analyzer(grid).hasWinner()).isTrue()
     }
+
+    @Test
+    fun `return has winner when four R tokens are aligned on descending diagonal starting from fourth column first row`() {
+        val grid = Grid().apply { setup("""
+            ...R...
+            ...YR..
+            ...YRR.
+            ...YYYR
+            ...RRYY
+            ...YYYR
+        """) }
+
+        assertThat(Analyzer(grid).hasWinner()).isTrue()
+    }
 }
