@@ -29,7 +29,8 @@ class Analyzer(private val grid: Grid) {
             grid.getCell(Column.C3, Row.R2),
             grid.getCell(Column.C4, Row.R1)
         )
-        return line.all { it != Grid.EMPTY_CELL }
+        val token = line.first()
+        return token != Grid.EMPTY_CELL && line.all { it == token }
     }
 
     private fun hasFourConsecutive(line: List<String>): Boolean =
