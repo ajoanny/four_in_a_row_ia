@@ -33,9 +33,9 @@ class Analyzer(private val grid: Grid) {
     }
 
     private fun hasDescendingDiagonalWinner(): Boolean {
-        val diagonals = listOf(Pair(0, 0), Pair(0, 1), Pair(0, 2), Pair(1, 0))
+        val diagonals = listOf(Pair(0, 0), Pair(0, 1), Pair(0, 2), Pair(1, 0), Pair(2, 0))
         return diagonals.any { (startCol, startRow) ->
-            val maxOffset = Row.entries.size - startRow - 4
+            val maxOffset = minOf(Row.entries.size - startRow - 4, Column.entries.size - startCol - 4)
             (0..maxOffset).any { offset ->
                 hasDescendingDiagonalWinnerAt(startCol + offset, startRow + offset)
             }
