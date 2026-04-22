@@ -375,6 +375,13 @@ class AnalyzerTest {
     }
 
     @Test
+    fun `return is not a draw when grid is empty`() {
+        val grid = Grid()
+
+        assertThat(Analyzer(grid).isDraw()).isFalse()
+    }
+
+    @Test
     fun `return has winner when four R tokens are aligned in ascending diagonal starting from fourth column sixth row`() {
         val grid = Grid().apply { setup("""
             .......
