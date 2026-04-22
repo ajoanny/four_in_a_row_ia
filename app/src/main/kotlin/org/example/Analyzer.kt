@@ -33,9 +33,10 @@ class Analyzer(private val grid: Grid) {
             grid.getCell(Column.C1, Row.R5),
             grid.getCell(Column.C2, Row.R4),
             grid.getCell(Column.C3, Row.R3),
-            grid.getCell(Column.C4, Row.R2)
+            grid.getCell(Column.C4, Row.R2),
+            grid.getCell(Column.C5, Row.R1)
         )
-        return isIdenticalLine(lineL4) || isIdenticalLine(lineL5)
+        return isIdenticalLine(lineL4) || hasFourConsecutive(lineL5)
     }
 
     private fun isIdenticalLine(line: List<String>): Boolean {
