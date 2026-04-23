@@ -56,6 +56,17 @@ class GameTest {
     }
 
     @Test
+    fun `status is R when current player is R and there is a WIN`() {
+        val grid = mockk<Grid>(relaxed = true)
+        val analyzer = mockk<Analyzer>()
+        every { analyzer.hasWinner() } returns true
+        val game = Game(grid, analyzer)
+        game.play(Column.C1) // Y plays, currentPlayer becomes R
+
+        assertThat(game.status()).isEqualTo(Status.R)
+    }
+
+    @Test
     fun `status is Y when current player is Y and there is a WIN`() {
         val analyzer = mockk<Analyzer>()
         every { analyzer.hasWinner() } returns true
