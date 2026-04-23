@@ -29,6 +29,25 @@ class FourInARowTest {
     }
 
     @Test
+    fun `for each turn it displays the current player`() {
+        val game = mockk<Game>(relaxed = true)
+        every { game.status() } returnsMany listOf(Status.ONGOING, Status.ONGOING, Status.Y)
+        every { game.player() } returnsMany listOf(Token.Y, Token.R)
+        val grid = mockk<Grid>(relaxed = true)
+        val input = mockk<Input>()
+        every { input.get() } returns Column.C1
+        val output = mockk<Output>(relaxed = true)
+        val fourInARow = FourInARow(game, grid, input, output)
+
+        fourInARow.play()
+
+        verifyOrder {
+            output.print("Player: Y")
+            output.print("Player: R")
+        }
+    }
+
+    @Test
     fun `output print is called with grid text when play is called`() {
         val game = mockk<Game>(relaxed = true)
         every { game.status() } returnsMany listOf(Status.ONGOING, Status.Y)
