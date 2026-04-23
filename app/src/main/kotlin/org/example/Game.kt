@@ -6,7 +6,7 @@ class Game(private val grid: Grid, private val analyzer: Analyzer) {
 
     fun player(): Token = currentPlayer
 
-    fun status(): Status = Status.TODO
+    fun status(): Status = Status.ONGOING
 
     fun play(column: Column) {
         grid.play(currentPlayer, column)
