@@ -53,4 +53,15 @@ class GameTest {
 
         verify { grid.play(Token.Y, Column.C1) }
     }
+
+    @Test
+    fun `grid play is called with R and C2 when R plays on column 2`() {
+        val grid = mockk<Grid>(relaxed = true)
+        val game = Game(grid, Analyzer(Grid()))
+
+        game.play(Column.C1) // Y plays first
+        game.play(Column.C2) // R plays second
+
+        verify { grid.play(Token.R, Column.C2) }
+    }
 }
