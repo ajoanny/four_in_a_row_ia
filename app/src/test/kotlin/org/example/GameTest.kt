@@ -55,6 +55,13 @@ class GameTest {
     }
 
     @Test
+    fun `status is ONGOING when game begins`() {
+        val game = Game(Grid(), Analyzer(Grid()))
+
+        assertThat(game.status()).isEqualTo(Status.ONGOING)
+    }
+
+    @Test
     fun `grid play is called with R and C2 when R plays on column 2`() {
         val grid = mockk<Grid>(relaxed = true)
         val game = Game(grid, Analyzer(Grid()))
