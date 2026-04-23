@@ -26,6 +26,22 @@ class FourInARowTest {
     }
 
     @Test
+    fun `the column given by input is played on game when play is called`() {
+        val game = mockk<Game>(relaxed = true)
+        every { game.status() } returnsMany listOf(Status.ONGOING, Status.Y)
+        every { game.player() } returns Token.Y
+        val grid = mockk<Grid>(relaxed = true)
+        val input = mockk<Input>()
+        every { input.get() } returns Column.C1
+        val output = mockk<Output>(relaxed = true)
+        val fourInARow = FourInARow(game, grid, input, output)
+
+        fourInARow.play()
+
+        verify { game.play(Column.C1) }
+    }
+
+    @Test
     fun `output print is called with Player Y when play is called`() {
         val game = mockk<Game>(relaxed = true)
         every { game.status() } returnsMany listOf(Status.ONGOING, Status.Y)
