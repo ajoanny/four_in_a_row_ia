@@ -3,10 +3,30 @@ package org.example
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import io.mockk.verifySequence
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
 class FourInARowTest {
+
+    @Test
+    fun `when status returns ONGOING then Y it plays each turn with column from input`() {
+        val game = mockk<Game>(relaxed = true)
+        every { game.status() } returnsMany listOf(Status.ONGOING, Status.ONGOING, Status.Y)
+        every { game.player() } returns Token.Y
+        val grid = mockk<Grid>(relaxed = true)
+        val input = mockk<Input>()
+        every { input.get() } returnsMany listOf(Column.C1, Column.C2)
+        val output = mockk<Output>(relaxed = true)
+        val fourInARow = FourInARow(game, grid, input, output)
+
+        fourInARow.play()
+
+        verifySequence {
+            game.play(Column.C1)
+            game.play(Column.C2)
+        }
+    }
 
     @Test
     fun `output print is called with grid text when play is called`() {
