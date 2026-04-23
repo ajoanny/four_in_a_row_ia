@@ -4,5 +4,6 @@ enum class Status {
     ONGOING,
     Y,
     R,
+    DRAW,
     TODO
 }
