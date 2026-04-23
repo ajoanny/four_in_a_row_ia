@@ -1,5 +1,6 @@
 package org.example
 
+import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import org.assertj.core.api.Assertions.*
@@ -52,6 +53,15 @@ class GameTest {
         game.play(Column.C1)
 
         verify { grid.play(Token.Y, Column.C1) }
+    }
+
+    @Test
+    fun `status is Y when current player is Y and there is a WIN`() {
+        val analyzer = mockk<Analyzer>()
+        every { analyzer.hasWinner() } returns true
+        val game = Game(Grid(), analyzer)
+
+        assertThat(game.status()).isEqualTo(Status.Y)
     }
 
     @Test
