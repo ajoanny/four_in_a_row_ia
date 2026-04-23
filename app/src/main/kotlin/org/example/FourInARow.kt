@@ -7,5 +7,6 @@ class FourInARow(private val game: Game, private val grid: Grid, private val inp
             output.print(grid.text())
             game.play(input.get())
         }
+        output.print("${game.status()}")
     }
 }
