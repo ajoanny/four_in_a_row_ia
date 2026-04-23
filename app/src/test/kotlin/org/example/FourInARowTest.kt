@@ -29,6 +29,22 @@ class FourInARowTest {
     }
 
     @Test
+    fun `when the party is over it prints the status`() {
+        val game = mockk<Game>(relaxed = true)
+        every { game.status() } returnsMany listOf(Status.ONGOING, Status.Y)
+        every { game.player() } returns Token.Y
+        val grid = mockk<Grid>(relaxed = true)
+        val input = mockk<Input>()
+        every { input.get() } returns Column.C1
+        val output = mockk<Output>(relaxed = true)
+        val fourInARow = FourInARow(game, grid, input, output)
+
+        fourInARow.play()
+
+        verify { output.print("Y") }
+    }
+
+    @Test
     fun `for each turn it displays the current player`() {
         val game = mockk<Game>(relaxed = true)
         every { game.status() } returnsMany listOf(Status.ONGOING, Status.ONGOING, Status.Y)
