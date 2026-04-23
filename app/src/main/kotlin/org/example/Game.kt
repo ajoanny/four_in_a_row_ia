@@ -7,7 +7,7 @@ class Game(private val grid: Grid, private val analyzer: Analyzer) {
     fun player(): Token = currentPlayer
 
     fun play(column: Column) {
-        grid.play(Token.Y, Column.C1)
+        grid.play(currentPlayer, column)
         currentPlayer = if (currentPlayer == Token.Y) Token.R else Token.Y
     }
 }
