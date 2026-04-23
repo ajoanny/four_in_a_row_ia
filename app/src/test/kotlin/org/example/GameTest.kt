@@ -11,4 +11,13 @@ class GameTest {
 
         assertThat(game.player()).isEqualTo(Token.Y)
     }
+
+    @Test
+    fun `player returns R after first player has played`() {
+        val game = Game(Grid(), Analyzer(Grid()))
+
+        game.play(Column.C1)
+
+        assertThat(game.player()).isEqualTo(Token.R)
+    }
 }
