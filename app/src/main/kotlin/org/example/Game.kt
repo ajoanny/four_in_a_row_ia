@@ -2,7 +2,11 @@ package org.example
 
 class Game(private val grid: Grid, private val analyzer: Analyzer) {
 
-    fun player(): Token = Token.Y
+    private var currentPlayer: Token = Token.Y
 
-    fun play(column: Column) {}
+    fun player(): Token = currentPlayer
+
+    fun play(column: Column) {
+        currentPlayer = Token.R
+    }
 }
