@@ -3,7 +3,7 @@ package org.example
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
-import io.mockk.verifySequence
+import io.mockk.verifyOrder
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -22,7 +22,7 @@ class FourInARowTest {
 
         fourInARow.play()
 
-        verifySequence {
+        verifyOrder {
             game.play(Column.C1)
             game.play(Column.C2)
         }
