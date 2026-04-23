@@ -9,6 +9,7 @@ class Game(private val grid: Grid, private val analyzer: Analyzer) {
     fun status(): Status = when {
         analyzer.hasWinner() && currentPlayer == Token.R -> Status.R
         analyzer.hasWinner() -> Status.Y
+        analyzer.isDraw() -> Status.DRAW
         else -> Status.ONGOING
     }
 
