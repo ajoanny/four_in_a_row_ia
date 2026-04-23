@@ -30,4 +30,15 @@ class GameTest {
 
         assertThat(game.player()).isEqualTo(Token.Y)
     }
+
+    @Test
+    fun `player returns R after Y R Y have played`() {
+        val game = Game(Grid(), Analyzer(Grid()))
+
+        game.play(Column.C1)
+        game.play(Column.C2)
+        game.play(Column.C3)
+
+        assertThat(game.player()).isEqualTo(Token.R)
+    }
 }
