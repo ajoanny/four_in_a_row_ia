@@ -6,7 +6,11 @@ class Game(private val grid: Grid, private val analyzer: Analyzer) {
 
     fun player(): Token = currentPlayer
 
-    fun status(): Status = if (analyzer.hasWinner()) Status.Y else Status.ONGOING
+    fun status(): Status = when {
+        analyzer.hasWinner() && currentPlayer == Token.R -> Status.R
+        analyzer.hasWinner() -> Status.Y
+        else -> Status.ONGOING
+    }
 
     fun play(column: Column) {
         grid.play(currentPlayer, column)
